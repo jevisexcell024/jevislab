@@ -1,0 +1,390 @@
+﻿/* Fonts are loaded from index.html (Google Fonts link) to avoid a render-blocking @import chain. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Native fallback; Lenis takes over (and sets this back to auto) when it is running */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  body {
+    @apply bg-white font-sans text-base text-black antialiased;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme('colors.lime');
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Max content width 1200px, fluid side padding */
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px];
+    padding-inline: clamp(16px, 4vw, 48px);
+  }
+
+  /* Fine dot texture used behind the frosted hero */
+  .dots {
+    background-image: radial-gradient(rgba(0, 0, 0, 0.13) 1px, transparent 1.2px);
+    background-size: 14px 14px;
+  }
+
+  .section-pad {
+    @apply py-24;
+  }
+
+  .h2 {
+    @apply font-display text-balance font-medium leading-[1.05] tracking-[-0.03em];
+    font-size: clamp(2rem, 4.6vw, 3.5rem);
+  }
+}
+
+/* ---------- Frosted glass pane (Studio) ---------- */
+
+.glass-pane {
+  position: absolute;
+  isolation: isolate;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06) 60%, rgba(255, 255, 255, 0.12));
+  box-shadow:
+    inset 0 0 60px rgba(255, 255, 255, 0.35),
+    0 40px 80px -50px rgba(40, 80, 190, 0.65);
+  -webkit-backdrop-filter: blur(4px) saturate(170%);
+  backdrop-filter: blur(4px) saturate(170%);
+}
+
+/* Fine grain: the thing that makes glass read as frosted rather than just blurred */
+.glass-pane::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Slow horizontal drift (About) ---------- */
+
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
+
+/* ---------- Gentle float (About chips) ---------- */
+
+.float-chip {
+  animation: float-chip 5s ease-in-out infinite;
+}
+
+@keyframes float-chip {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-chip {
+    animation: none;
+  }
+}
+
+/* ---------- About: flat blue-grey ---------- */
+
+.about-bg {
+  background-color: #aeb9c4;
+}
+
+/* ---------- Process cube: a slow float, and cells that glow in turn ---------- */
+
+.cube-float {
+  animation: cube-float 10s ease-in-out infinite;
+}
+
+.cube-lit {
+  fill-opacity: 0.07;
+  animation: cube-lit 7.8s ease-in-out infinite;
+}
+
+@keyframes cube-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes cube-lit {
+  0%,
+  100% {
+    fill-opacity: 0.03;
+  }
+  50% {
+    fill-opacity: 0.17;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cube-float,
+  .cube-lit {
+    animation: none;
+  }
+}
+
+/* ---------- Evidence cubes: arrive one at a time, hold together, leave in the same order ---------- */
+
+.cube-assemble {
+  animation: cube-assemble 20s linear infinite both;
+}
+
+.cube-floor {
+  animation: cube-floor 20s linear infinite both;
+}
+
+@keyframes cube-assemble {
+  0% {
+    opacity: 0;
+    transform: translate(var(--fx), var(--fy));
+    filter: drop-shadow(0 0 0 rgba(125, 163, 245, 0));
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  5% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 1;
+    transform: translate(0, 0);
+    filter: drop-shadow(0 0 0 rgba(125, 163, 245, 0));
+    animation-timing-function: ease-in-out;
+  }
+  18% {
+    filter: drop-shadow(0 0 7px rgba(125, 163, 245, 0.85));
+    animation-timing-function: ease-in-out;
+  }
+  26% {
+    filter: drop-shadow(0 0 0 rgba(125, 163, 245, 0));
+  }
+  85% {
+    opacity: 1;
+    transform: translate(0, 0);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--fx) * 0.7), calc(var(--fy) * 0.7));
+  }
+}
+
+/* The floor is there first, brightens as the last cube lands, then goes with the rest */
+@keyframes cube-floor {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.5;
+  }
+  60% {
+    opacity: 0.5;
+  }
+  66% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.65;
+  }
+  90% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The outline of the finished block lights up once the last cube has landed */
+.cube-outline {
+  animation: cube-outline 20s linear infinite both;
+  filter: drop-shadow(0 0 6px rgba(125, 163, 245, 0.8));
+}
+
+@keyframes cube-outline {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  67% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  86% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cube-assemble,
+  .cube-floor {
+    animation: none;
+  }
+
+  .cube-outline {
+    animation: none;
+    opacity: 0;
+  }
+}
+/* ---------- Slow spin (About dial) ---------- */
+
+.about-spin {
+  transform-origin: 280px 280px;
+  animation: about-spin 70s linear infinite;
+}
+
+@keyframes about-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-spin {
+    animation: none;
+  }
+}
+
+/* ---------- Instrument-panel hero: pale grey sky over a darker floor, split at the horizon ---------- */
+
+.hero-studio {
+  background: linear-gradient(180deg, #cbd0d5 0%, #c6cbd1 52%, #b3bac1 52.4%, #b8bfc5 100%);
+}
+
+/* ---------- Cinematic hero backdrop ---------- */
+
+.hero-glow {
+  background:
+    radial-gradient(60% 70% at 70% 42%, #4a2494 0%, rgba(74, 36, 148, 0.35) 45%, transparent 75%),
+    radial-gradient(45% 55% at 8% 88%, rgba(125, 57, 235, 0.45), transparent 70%),
+    #07050c;
+}
+
+.hero-shade {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.28) 42%, transparent 65%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, transparent 30%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 20%);
+}
+
+/* ---------- Depth: 3D reveal and pointer tilt (classes are set by useDepth) ---------- */
+
+.depth [data-reveal] {
+  opacity: 0;
+  transform: perspective(1100px) translateY(56px) rotateX(14deg);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.9s ease,
+    transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.depth [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.depth [data-reveal].is-done {
+  transition: none;
+}
+
+:where([data-tilt]) {
+  position: relative;
+}
+
+[data-tilt] {
+  box-shadow: 0 24px 48px -34px rgba(10, 6, 24, 0.45);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.6s ease;
+}
+
+[data-tilt].is-tilting {
+  box-shadow: 0 44px 70px -34px rgba(10, 6, 24, 0.6);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.025);
+  transition-duration: 0.12s, 0.4s;
+}
+
+/* Moving highlight, like light catching a glossy surface */
+[data-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.28),
+    transparent 48%
+  );
+  transition: opacity 0.35s ease;
+}
+
+[data-tilt].is-tilting::after {
+  opacity: 1;
+}
+
+
+
+

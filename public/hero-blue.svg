@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 736 431" preserveAspectRatio="xMidYMid slice">
+  <!-- Vector redraw of the blue wave picture: smooth colour fields with razor-sharp edges at any screen size -->
+  <defs>
+    <radialGradient id="pale">
+      <stop offset="0" stop-color="#D9EAFA"/><stop offset="0.55" stop-color="#D8E9FA"/><stop offset="0.8" stop-color="#C4DAF9" stop-opacity="0.75"/><stop offset="1" stop-color="#A9C6F7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="peri">
+      <stop offset="0" stop-color="#A5C3F7"/><stop offset="0.45" stop-color="#A3C3F6" stop-opacity="0.85"/><stop offset="1" stop-color="#9CC1F4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="deep">
+      <stop offset="0" stop-color="#4668CE"/><stop offset="0.45" stop-color="#5379DA" stop-opacity="0.9"/><stop offset="1" stop-color="#6E99EA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="royal">
+      <stop offset="0" stop-color="#5287EF"/><stop offset="0.4" stop-color="#5E91F0" stop-opacity="0.9"/><stop offset="1" stop-color="#72A9F2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sky">
+      <stop offset="0" stop-color="#89CAF4"/><stop offset="0.55" stop-color="#89CAF4" stop-opacity="0.95"/><stop offset="1" stop-color="#89C8F4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="navy">
+      <stop offset="0" stop-color="#252C86"/><stop offset="0.42" stop-color="#2A348C"/><stop offset="0.62" stop-color="#3A4C9C" stop-opacity="0.92"/><stop offset="0.82" stop-color="#6A8CC8" stop-opacity="0.55"/><stop offset="1" stop-color="#8BBFF1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cobalt">
+      <stop offset="0" stop-color="#5481EE"/><stop offset="0.4" stop-color="#5C89EE" stop-opacity="0.95"/><stop offset="1" stop-color="#8AB0F5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="100" y1="0" x2="600" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Everything below the upper wave, including the swell over the navy pool -->
+    <clipPath id="below">
+      <path d="M0 0H100C170 11 250 38 345 78C425 111 478 132 545 152C575 161 610 172 646 178C680 183 705 171 736 165V431H0Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Sky above the wave -->
+  <rect width="736" height="431" fill="#B6D0F8"/>
+  <ellipse cx="150" cy="0" rx="150" ry="75" fill="url(#sky)"/>
+  <ellipse cx="365" cy="45" rx="200" ry="135" fill="url(#pale)"/>
+  <ellipse cx="760" cy="0" rx="190" ry="80" fill="url(#peri)"/>
+  <ellipse cx="650" cy="88" rx="205" ry="82" fill="url(#cobalt)"/>
+  <ellipse cx="620" cy="155" rx="230" ry="62" fill="url(#sky)"/>
+
+  <!-- Body of the picture -->
+  <g clip-path="url(#below)">
+    <rect width="736" height="431" fill="#8BBFF1"/>
+    <ellipse cx="300" cy="235" rx="230" ry="175" fill="url(#peri)"/>
+    <ellipse cx="75" cy="105" rx="430" ry="285" fill="url(#pale)"/>
+    <ellipse cx="0" cy="343" rx="330" ry="62" fill="url(#deep)"/>
+    <ellipse cx="-20" cy="445" rx="290" ry="130" fill="url(#royal)"/>
+    <ellipse cx="320" cy="445" rx="330" ry="135" fill="url(#sky)"/>
+    <ellipse cx="765" cy="345" rx="200" ry="265" fill="url(#navy)"/>
+  </g>
+
+  <!-- Fine highlight along the wave crest -->
+  <path d="M100 0C170 11 250 38 345 78C425 111 478 132 545 152C570 160 590 166 600 168" fill="none" stroke="url(#rim)" stroke-width="0.7"/>
+</svg>
